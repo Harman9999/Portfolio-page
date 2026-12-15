@@ -1,7 +1,11 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import ProjectLayout from "./projectLayout";
 
 export default function Home() {
+  const [contactVisible, setContactVisible] = useState(false);
   return (
     <main>
       <nav className="navbar">
@@ -45,27 +49,41 @@ export default function Home() {
               About me
             </a>
           </div>
-        </div>
-
+          <div className="contact-information" id="contact-links">
+            <a href="https://github.com/Harman9999" target="_blank"><span>GitHub ↗</span></a>
+            <a href="https://www.linkedin.com/in/harmandeep-singh-3bba0b33b/" target="_blank"><span>LinkedIn ↗</span></a>
+            <a href="/documents/Resume.pdf" target="_blank"><span>Resume ↗</span></a>
+            <span id="contactBtn" onClick={() => setContactVisible(!contactVisible)}>Contact</span>
+          </div>
+          {contactVisible && (
+            <div className="contact-details">
+                <span id="emailContact">Email: harmandeepsingh3348@gmail.com</span>
+                <span id="phoneContact">Phone Number: +1 (669) 297 4345</span>
+            </div>
+          )}
+          </div>
           <img src="/images/websitePic.png" class="photo-myself"/>
         
       </section>
 
       {/* Technology Stack */}
+      <div className="divider">
+        <span>◆</span>
+      </div>
       <section className="tech-stack">
         <p>TECH STACK</p>
-        <span style={{ color: "#f97316" }}>HTML</span>
-        <span style={{ color: "#f87d25" }}>CSS</span>
-        <span style={{ color: "#facc15" }}>Java</span>
-        <span style={{ color: "#facc15" }}>JavaScript</span>
-        <span style={{ color: "#facc15" }}>Python</span>
-        <span style={{ color: "#facc15" }}>PHP</span>
-        <span style={{ color: "#facc15" }}>C++</span>
-        <span style={{ color: "#08f56b" }}>React</span>
-        <span style={{ color: "#1ef16f" }}>Node.js</span>
-        <span style={{ color: "#16f0ae" }}>SQLite</span>
-        <span style={{ color: "#19e6db" }}>MySQL</span>
-        <span style={{ color: "#67e8f9" }}>Swift</span>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>Java</span>
+        <span>JavaScript</span>
+        <span>Python</span>
+        <span>PHP</span>
+        <span>C++</span>
+        <span>React</span>
+        <span>Node.js</span>
+        <span>SQLite</span>
+        <span>MySQL</span>
+        <span>Swift</span>
         <span>Next.js</span>
       </section>
 
@@ -109,7 +127,7 @@ export default function Home() {
       </section>
 
       <footer>
-        Designed &amp; built by Your Name.
+        Designed &amp; built by Harmandeep Singh.
       </footer>
     </main>
   );

@@ -163,16 +163,64 @@ body {
     #ff9b3d,
     #ffa2009c
   );
-  box-shadow: 0 8px 30px rgba(237, 109, 58, 0.25);
+  box-shadow: 0 8px 30px rgba(10, 3, 0, 0.25);
 }
 
 .primary-btn:hover,
 .secondary-btn:hover {
   transform: translateY(-4px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.76);
+}
+
+/* Contact Information */
+.contact-information{
+  display:flex;
+  padding-top: 30px;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+.contact-information span{
+  color: #ff9b3d;
+  background-color: black;
+  text-align: center;
+  padding: 15px 25px;
+  font-size: 20px;
+  border-radius: 9px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.contact-information span:hover {
+  transform: translateY(-4px);
   box-shadow: 0 10px 35px rgba(240, 148, 11, 0.76);
 }
 
 
+.contact-details{
+  display:flex;
+  margin-top: 30px;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-details span{
+  width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  border-right: .15em solid transparent;
+  font-family: monospace;
+  white-space: nowrap;
+  box-sizing: content-box;
+}
+.contact-details span:nth-child(1){
+  --characters: 36ch;
+    animation: typing 1s steps(36) forwards, blink-caret .5s step-end 2;
+}
+.contact-details span:nth-child(2){
+  --characters: 31ch;
+    animation: typing 1s steps(31) 1s forwards, blink-caret .5s step-end 1s infinite;
+}
 /* Photo of myself */
 .photo-myself{
   width: 500;
@@ -186,15 +234,30 @@ body {
 
 /* Technology Stack */
 
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: #e88a24;
+    margin: 30px 8%;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #d6b58c;
+}
+
 .tech-stack {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-evenly;
   flex-wrap: wrap;
   gap: 25px;
   padding: 35px 8%;
-  border-top: 1px solid #202230;
-  border-bottom: 1px solid #202230;
 }
 
 .tech-stack p {
@@ -204,9 +267,21 @@ body {
 }
 
 .tech-stack span {
+  border-radius: 10%;
+  color: black;
+  width: fill;
+  text-align: center;
+  background: linear-gradient(
+    120deg,
+    #F5E5CE,
+    #F5E5CE
+  );
+  padding: 15px 25px;
   font-size: 20px;
   font-weight: 700;
 }
+
+
 
 /* About and Project Sections */
 
@@ -216,7 +291,7 @@ body {
 }
 
 .section-label {
-  color: #a78bfa;
+  color:#FFB347;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -231,7 +306,7 @@ body {
 
 .description {
   max-width: 700px;
-  color: #9ca3af;
+  color: black;
   font-size: 18px;
   line-height: 1.9;
 }
@@ -246,8 +321,8 @@ body {
 .project-card {
   max-width: 500px;
   padding: 30px;
-  background: #111321;
-  border: 1px solid #292b3d;
+  background: #242424;
+  border: 1px solid white;
   border-radius: 16px;
   transition: all 0.3s ease;
 }
@@ -261,10 +336,11 @@ body {
   font-size: 26px;
   font-weight: 700;
   margin: 15px 0;
+  color: white;
 }
 
 .project-card p {
-  color: #9ca3af;
+  color: #D0CCC5;
   line-height: 1.8;
 }
 
@@ -276,8 +352,8 @@ body {
 }
 
 .project-tags span {
-  background: #a78bfa15;
-  color: #c4b5fd;
+  background: #ffb24738;
+  color: #FFB347;
   padding: 7px 12px;
   border-radius: 6px;
   font-size: 12px;
@@ -315,6 +391,23 @@ footer {
   }
 }
 
+@keyframes typing {
+  from{
+    width: 0;
+  }
+  to{
+    width: var(--characters);
+  }
+}
+
+@keyframes blink-caret { 
+  from, to { 
+    border-color: transparent 
+  } 
+  50% { 
+    border-color: grey; 
+  } 
+}
 /* Mobile Responsive Design */
 
 @media (max-width: 900px) {

@@ -1,6 +1,12 @@
 
 @import "tailwindcss";
 
+@property --dot-size {
+  syntax: "<length>";
+  initial-value: 1px;
+  inherits: false;
+}
+
 /* Global Styles */
 
 * {
@@ -15,6 +21,7 @@ html {
 
 body {
   background: #FFFDD0;
+  isolation: isolate;
   color: black;
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
@@ -22,6 +29,25 @@ body {
 ::selection {
   background: #7c3aed;
   color: white;
+}
+
+.cursor-dots {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  background-image: radial-gradient(rgba(232, 138, 36, 0.25) var(--dot-size), transparent var(--dot-size));
+  background-size: 22px 22px;
+}
+
+.cursor-dots::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(232, 138, 36, 0.6) 2px, transparent 2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle 100px at var(--mouse-x, -200px) var(--mouse-y, -200px), blue, transparent);
 }
 
 /* Navigation Bar */
@@ -45,6 +71,7 @@ body {
   letter-spacing: -1.5px;
   color: white;
   text-decoration: none;
+  user-select: none;
 }
 
 .logo span {
@@ -54,6 +81,7 @@ body {
 .nav-links {
   display: flex;
   gap: 32px;
+  user-select: none;
 }
 
 .nav-links a {
@@ -91,6 +119,7 @@ body {
   letter-spacing: 3px;
   font-weight: 600;
   margin-bottom: 22px;
+  user-select: none;
 }
 
 .status-dot {
@@ -100,6 +129,7 @@ body {
   border-radius: 50%;
   box-shadow: 0 0 15px #ff9b3d;
   animation: pulse 2s infinite;
+  user-select: none;
 }
 
 .hero h1 {
@@ -154,6 +184,7 @@ body {
   font-weight: 600;
   color: black;
   transition: all 0.3s ease;
+  user-select: none;
 }
 
 .primary-btn,
@@ -189,6 +220,7 @@ body {
   border-radius: 9px;
   font-weight: 700;
   transition: all 0.3s ease;
+  user-select: none;
 }
 
 .contact-information span:hover {
@@ -252,9 +284,10 @@ body {
 }
 
 .tech-stack {
-  display: flex;
+  display:flex;
+  flex-direction: row;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 25px;
   padding: 35px 8%;

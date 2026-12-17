@@ -91,8 +91,8 @@ export default function Home() {
 
         {/* About Section */}
         <section className="content-section" id="about">
-          <p className="section-label">01 / ABOUT ME</p>
-          <h2>A passion for building.</h2>
+          <p className="section-label">ABOUT ME!</p>
+          <h2>A passion for building</h2>
           <p className="description">
             Computer Science student at San Jose State University passionate about developing web applications, integrating APIs, and building AI-powered tools to solve common real-world problems. 
             Created programs that can handle user data securely using PHP and MySQL. Designed AI-driven analytics with live data to give an edge in competitive crypto or stock decisions using Python. 
@@ -102,29 +102,34 @@ export default function Home() {
 
         {/* Projects Section */}
         <section className="content-section" id="projects">
-          <p className="section-label">02 / PROJECTS</p>
-          <h2>Selected work.</h2>
-
-          <div className="project-section" id="format-projects">
-            {/* Project 1 */}
-            <a href="https://github.com/Harman9999/PHP-Log-In-System" target="_blank" title="Open project in GitHub"><ProjectLayout label="Full Stack Application" project_name="PHP-Log-in-System" des="Lets users create an account, log in, and come back later without making a new account. I also made sure passwords are stored securely and used prepared SQL statements to help protect the website from SQL injection attacks.">
-                <span>PHP</span>
-                <span>JavaScript</span>
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>MySQL</span>
-            </ProjectLayout></a>
-
-            {/* Project 2 */}
-            <a href="https://github.com/Harman9999/Stock-Alert-Bot" target="_blank" title="Open project in GitHub"><ProjectLayout label="AI-Powered Chat-Bot" project_name="Stock/Crypto Bot" des="This is a discord bot which will show you stock/crypto prices which you can set alerts to. The main feature of this discord bot is that you can use it to give you any important news updates powered and filtered by AI.">
-                <span>Python</span>
-                <span>Discord.py</span>
-                <span>SQLite</span>
-                <span>Alpaca API</span>
-                <span>Coindesk RSS</span>
-                <span>Finnhub API</span>
-                <span>OpenAI API</span>
-            </ProjectLayout></a>
+          <p className="section-label">PROJECTS!</p>
+          <h2>Personal Projects</h2>
+          <div className="projects-handler">
+            <aside className="sidebar">
+              <h3>Work</h3>
+              <p>asdsd</p>
+            </aside>
+            <div className="project-section" id="format-projects">
+              {/* Project 1 */}
+              <a href="https://github.com/Harman9999/Stock-Alert-Bot" target="_blank" title="Open project in GitHub"><ProjectLayout projectNum="0 / 1" classN="project-reverse" classC="project-card" label="AI-Powered Chat-Bot" project_name="Stock/Crypto Bot" des="This is a discord bot which will show you stock/crypto prices which you can set alerts to. The main feature of this discord bot is that you can use it to give you any important news updates powered and filtered by AI." image="/images/stock-alert-bot.png">
+                  <span>Python</span>
+                  <span>Discord.py</span>
+                  <span>SQLite</span>
+                  <span>Alpaca API</span>
+                  <span>Coindesk RSS</span>
+                  <span>Finnhub API</span>
+                  <span>OpenAI API</span>
+              </ProjectLayout></a>
+              
+              {/* Project 2 */}
+              <a href="https://github.com/Harman9999/PHP-Log-In-System" target="_blank" title="Open project in GitHub"><ProjectLayout projectNum="0 / 2" classN="project-con" classC="project-card" label="Full Stack Application" project_name="PHP-Log-in-System" des="Lets users create an account, log in, and come back later without making a new account. I also made sure passwords are stored securely and used prepared SQL statements to help protect the website from SQL injection attacks." image="/images/stock-alert-bot.png">
+                  <span>PHP</span>
+                  <span>JavaScript</span>
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>MySQL</span>
+              </ProjectLayout></a>
+            </div>
           </div>
         </section>
 

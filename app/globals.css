@@ -344,20 +344,51 @@ body {
   line-height: 1.9;
 }
 
-.project-section{
+.project-section, .project-reverse{
   display: flex;
-  justify-content: flex-start;
-  align-items: center;
+  flex-direction: column;
+  align-items:center;
   gap: 15px;
+  
+}
+.project-con{
+  display: flex;
+  gap: 15px;
+  align-items:center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid black;
+}
+.project-reverse{
+  flex-direction: row-reverse;
+  padding-bottom: 20px;
+  border-bottom: 1px solid black;
 }
 
-.project-card {
-  max-width: 500px;
+.project-card{
+  flex: 1;
+  max-width: 600px;
   padding: 30px;
-  background: #242424;
   border: 1px solid white;
   border-radius: 16px;
+  background-color: #000435;
   transition: all 0.3s ease;
+}
+
+.image {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image img {
+  width: auto;
+  max-width: min(100%, 500px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  display: block;
 }
 
 .project-card:hover {
@@ -373,7 +404,7 @@ body {
 }
 
 .project-card p {
-  color: #D0CCC5;
+  color: #ece8e0;
   line-height: 1.8;
 }
 
@@ -391,6 +422,10 @@ body {
   border-radius: 6px;
   font-size: 12px;
 }
+.project-con{
+  display: flex;
+  justify-content: flex-end;
+}
 
 footer {
   text-align: center;
@@ -398,6 +433,39 @@ footer {
   border-top: 1px solid #202230;
   color: #9ca3af;
   font-size: 14px;
+}
+
+.container-project-cards{
+  background: rgba(147, 167, 197, 0.6);
+  padding: 30px;
+  border-radius: 16px;
+}
+
+.projects-handler {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    gap: 40px;
+    width: 100%;
+}
+
+.sidebar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 200px;
+}
+
+.sidebar h3 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.sidebar p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #8a652f;
 }
 
 /* Animations */
@@ -461,7 +529,7 @@ footer {
   }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 1700px) {
   .navbar {
     padding: 20px 5%;
   }
@@ -485,6 +553,39 @@ footer {
 
   .content-section {
     padding: 65px 6%;
+  }
+  .project-con, .project-reverse {
+      flex-direction: column;
+      gap: 25px;
+  }
+
+  .project-card {
+      width: 100%;
+      max-width: 100%;
+  }
+
+  .image {
+      width: 100%;
+  }
+
+  .container-project-cards {
+      padding: 20px;
+  }
+  .projects-handler {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 25px;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    order: -1;
+  }
+
+  .project-section {
+    width: 100%;
+    min-width: 0;
   }
 }
 

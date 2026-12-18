@@ -6,8 +6,36 @@ import ProjectLayout from "./projectLayout";
 import CursorDots from "./cursorDots";
 import ChatBot from "./chatBot";
 
+
 export default function Home() {
   const [contactVisible, setContactVisible] = useState(false);
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.target);
+    formData.append("subject", `New portfolio message from ${formData.get("name")}`);
+    formData.append("from_name", formData.get("name"));
+    formData.append("access_key", "01c7cb46-e408-4d57-a2ec-9f197a17d00d");
+
+    const object = Object.fromEntries(formData);
+    const json = JSON.stringify(object);
+
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: json
+    }).then((res) => res.json());
+
+    if (res.success) {
+      console.log("Success", res);
+      alert("Your message was sent!");
+      event.target.reset();
+    }else{
+      alert("Failed to send message. Please try again.");
+    }
+  };
   return (
       <main>
         <CursorDots/>
@@ -20,6 +48,7 @@ export default function Home() {
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
           </div>
         </nav>
 
@@ -109,6 +138,7 @@ export default function Home() {
               <h3>Work</h3>
               <p>Project 1: Stock/Crypto Bot</p>
               <p>Project 2: Finance Tracker</p>
+              <p>Project 3: PHP-Log-In-System</p>
             </aside>
             <div className="project-section" id="format-projects">
               {/* Project 1 */}
@@ -123,14 +153,14 @@ export default function Home() {
               </ProjectLayout></a>
               
               {/* Project 2 */}
-              <a href="https://github.com/Harman9999/PHP-Log-In-System" target="_blank" title="Open project in GitHub"><ProjectLayout projectNum="0 / 2" classN="project-con" classC="project-card" label="Full Stack Application" project_name="PHP-Log-in-System" des="Lets users create an account, log in, and come back later without making a new account. I also made sure passwords are stored securely and used prepared SQL statements to help protect the website from SQL injection attacks." image="/images/stock-alert-bot.png">
-                  <span>PHP</span>
-                  <span>JavaScript</span>
-                  <span>HTML</span>
-                  <span>CSS</span>
-                  <span>MySQL</span>
+              <a href="https://github.com/Harman9999/Finance-Tracker" target="_blank" title="Open project in GitHub"><ProjectLayout projectNum="0 / 2" classN="project-con" classC="project-card" label="Android Application" project_name="Finance Tracker" des="An android application that is made to help manage finances better by displaying spending habits. This ensures the user has a clear picture of what they are spending money on and how to manage it so they can maximize their income." image="/images/financeTracker.png">
+                  <span>XML</span>
+                  <span>Android SDK</span>
+                  <span>SQLite</span>
+                  <span>Gradle</span>
+                  <span>Java</span>
               </ProjectLayout></a>
-              <a href="https://github.com/Harman9999/PHP-Log-In-System" target="_blank" title="Open project in GitHub"><ProjectLayout projectNum="0 / 2" classN="project-con" classC="project-card" label="Full Stack Application" project_name="PHP-Log-in-System" des="Lets users create an account, log in, and come back later without making a new account. I also made sure passwords are stored securely and used prepared SQL statements to help protect the website from SQL injection attacks." image="/images/stock-alert-bot.png">
+              <a href="https://github.com/Harman9999/PHP-Log-In-System" target="_blank" title="Open project in GitHub"><ProjectLayout projectNum="0 / 3" classN="project-reverse" classC="project-card" label="Full Stack Application" project_name="PHP-Log-in-System" des="Lets users create an account, log in, and come back later without making a new account. I also made sure passwords are stored securely and used prepared SQL statements to help protect the website from SQL injection attacks." image="/images/PHP.png">
                   <span>PHP</span>
                   <span>JavaScript</span>
                   <span>HTML</span>
@@ -148,7 +178,7 @@ export default function Home() {
           <div className="contactContainer">
             <div className="contactInformationPage">
               <aside className="contact-sidebar">
-                <p className="contact-description">Let's get in contact with each other and develop together!</p>
+                <p className="contact-description">Let's connect and develop together!</p>
                 <span className="contactBtn" onClick={() => setContactVisible(!contactVisible)}>Phone Number & Email</span>
               {contactVisible && (
                   <div className="contact-details">
@@ -160,13 +190,16 @@ export default function Home() {
             </div>
             
             <div className="contactLayout">
-                <form className="contactForm">
+                <form className="contactForm" onSubmit={onSubmit}>
                   <label htmlFor="contact-name">Name<span className="form-star"> *</span></label>
-                  <input id="contact-name" type="text" placeholder="Example: John Smith" required></input>
+                  <input id="contact-name" type="text" name="name" placeholder="Example: John Smith" required></input>
+                  
                   <label htmlFor="contact-email">Email<span className="form-star"> *</span></label>
-                  <input id="contact-email" type="email" placeholder="example@example.com" required></input>
+                  <input id="contact-email" type="email" name="email" placeholder="example@example.com" required></input>
+
                   <label htmlFor="contact-message">Message<span className="form-star"> *</span></label>
-                  <textarea id="contact-message" placeholder="Type your message..." required></textarea>
+                  <textarea id="contact-message" name="message" placeholder="Type your message..." required></textarea>
+
                   <button type="submit">Send</button>
                 </form>
             </div>

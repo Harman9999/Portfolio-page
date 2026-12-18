@@ -9,6 +9,9 @@ import ChatBot from "./chatBot";
 
 export default function Home() {
   const [contactVisible, setContactVisible] = useState(false);
+  const [skillsVisible, setskillsVisible] = useState(true);
+  const [educationVisible, seteducationVisible] = useState(false);
+  const [experienceVisible, setexperienceVisible] = useState(false);
   const onSubmit = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.target);
@@ -120,11 +123,65 @@ export default function Home() {
             <div className="about-section-content">
               <p className="section-label">ABOUT ME!</p>
               <h2>A passion for building</h2>
-              <p className="description">
-                Computer Science student at San Jose State University passionate about developing web applications, integrating APIs, and building AI-powered tools to solve common real-world problems. 
-                Created programs that can handle user data securely using PHP and MySQL. Designed AI-driven analytics with live data to give an edge in competitive crypto or stock decisions using Python. 
-                Currently, I’m designing and building multi-agent LLM systems that help businesses automate operations by handling customer tickets and product descriptions using Python.
-              </p>
+              <aside>
+                <p className="description">
+                  Computer Science student at San Jose State University passionate about developing web applications, integrating APIs, and building AI-powered tools to solve common real-world problems. 
+                  Created programs that can handle user data securely using PHP and MySQL. Designed AI-driven analytics with live data to give an edge in competitive crypto or stock decisions using Python. 
+                  Currently, I’m designing and building multi-agent LLM systems that help businesses automate operations by handling customer tickets and product descriptions using Python.
+                </p>
+              </aside>
+            </div>
+            <div className="education">
+              <div className="education-buttons">
+                <span className={`educationBtn ${skillsVisible ? "active" : ""}`} onClick={() => {seteducationVisible(false); setskillsVisible(true); setexperienceVisible(false);}}>Skills</span>
+                <span className={`educationBtn ${educationVisible ? "active" : ""}`} onClick={() => {seteducationVisible(true); setskillsVisible(false); setexperienceVisible(false);}}>Education</span>
+                <span className={`educationBtn ${experienceVisible ? "active" : ""}`} onClick={() => {seteducationVisible(false); setskillsVisible(false); setexperienceVisible(true);}}>Experience</span>
+              </div>
+              {skillsVisible && (
+                <div className="skills">
+                  <div>
+                    <p>Technologies</p>
+                    <span>Java, JavaScript, C++, C#, Python, HTML, CSS, PHP, SQL, Node.js, React.js, Swift</span>
+                  </div>
+
+                  <div>
+                    <p>Tools</p>
+                    <span>Git, GitHub</span>
+                  </div>
+
+                  <div>
+                    <p>Databases</p>
+                    <span>MySQL, SQLite</span>
+                  </div>
+
+                  <div>
+                    <p>APIs</p>
+                    <span>OpenAI API, Discord API, Financial APIs</span>
+                  </div>
+
+                  <div>
+                    <p>Professional Skills</p>
+                    <span>Leadership & Management, Customer Service, Project Management</span>
+                  </div>
+                </div>
+              )}
+              {educationVisible && (
+                <div className="school-education">
+                  <span>Present · (August 2026 - June 2028)</span>
+                  <p>San José State University, Bachelor's Degree in Computer Science</p>
+                  <span>Completed · (September 2024 - June 2026)</span>
+                  <p>De Anza College Associate's Degree in Computer Science</p>
+                </div>
+              )}
+
+              {experienceVisible && (
+                <div className="school-education">
+                  <span>Development Team Member</span>
+                  <p>Collaborated with team memebrs to develop software and AI-powered applications</p>
+                  <span>Independent Developer</span>
+                  <p>Currently building LLM systems for businesses to help automation</p>
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -180,7 +237,7 @@ export default function Home() {
               <aside className="contact-sidebar">
                 <p className="contact-description">Let's connect and develop together!</p>
                 <span className="contactBtn" onClick={() => setContactVisible(!contactVisible)}>Phone Number & Email</span>
-              {contactVisible && (
+                {contactVisible && (
                   <div className="contact-details">
                       <span id="emailContact">Email: harmandeepsingh3348@gmail.com</span>
                       <span id="phoneContact">Phone Number: +1 (669) 297 4345</span>

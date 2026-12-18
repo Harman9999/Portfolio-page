@@ -318,6 +318,71 @@ body {
 
 /* About and Project Sections */
 
+.education-buttons{
+  display: flex;
+  gap: 12px;
+  width: fit-content;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  justify-content: center;
+}
+
+.educationBtn{
+  cursor: pointer;
+  background: linear-gradient(0deg,blue 0%, transparent 5%);
+  font-family:'Courier New', Courier, monospace;
+  border-radius: 3px;
+  color: black;
+  padding: 10px;
+  transition: all ease 0.3s;
+}
+
+.educationBtn.active{
+  animation: change-background 0.5s forwards ease;
+}
+
+.skills, .school-education{
+  font-family:'Courier New', Courier, monospace;
+}
+.skills p{
+  color: rgb(211, 115, 6);
+  font-weight: bold;
+}
+
+.skills span{
+  color: black;
+}
+.skills div, .school-education{
+  width: fit-content;
+  border-radius: 16px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.school-education span{
+  color: rgb(211, 115, 6);
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.school-education p{
+  margin-bottom: 15px;
+}
+
+.about-handler {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.education {
+  padding: 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.562);
+}
+
 .content-section {
   padding: 100px 8%;
   scroll-margin-top: 90px;
@@ -592,6 +657,27 @@ footer {
 
 /* Animations */
 
+@keyframes change-background {
+  0%{
+    background: linear-gradient(0deg,rgb(0,0, 255) 0%, transparent 5%);
+  }
+  20%{
+    background: linear-gradient(0deg,rgb(0,0, 200) 0%, transparent 5.3%);
+  }
+  40%{
+    background: linear-gradient(0deg,rgb(0,0, 150) 0%, transparent 5.6%);
+  }
+  60%{
+    background: linear-gradient(0deg,#000435 0%, transparent 5.9%);
+  }
+  80%{
+    background: linear-gradient(0deg,#000435 0%, transparent 6.2%);
+  }
+  100%{
+    background: linear-gradient(0deg,#000435 0%, transparent 6.5%);
+  }
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -601,6 +687,20 @@ footer {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes underlineborder {
+  0%{
+    border-bottom: 0px solid black;
+  }
+  50%{
+    background-color: rgb(118, 39, 223);
+  }
+  100%{
+    background-color: transparent;
+    border-bottom: 1px solid black;
+    color: blue;
   }
 }
 
